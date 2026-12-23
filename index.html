@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf8">
+  <meta name="description" content="Центр раннего развития и коррекции «Большая медведица» в Нижнем Новгороде. Помощь детям с особенностями развития и поддержка родителей.">
+  <title>Большая медведица — центр раннего развития и коррекции</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7faf8;
+      --surface: #ffffff;
+      --text: #203b3d;
+      --muted: #647779;
+      --teal: #319da0;
+      --teal-dark: #247e82;
+      --teal-light: #dff3f1;
+      --line: #e4edeb;
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-width: 320px;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+
+    .header {
+      position: relative;
+      z-index: 5;
+      background: rgba(247, 250, 248, 0.94);
+      border-bottom: 1px solid rgba(32, 59, 61, 0.07);
+    }
+
+    .header-inner {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 53px;
+      height: 53px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: "Onest", sans-serif;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-caption {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-phone {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--teal-dark);
+    }
+
+    .header-button {
+      display: inline-flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 23px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-button:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: 68px 0 48px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 560px;
+      height: 560px;
+      right: -260px;
+      top: 50px;
+      border: 1px solid rgba(49, 157, 160, 0.12);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .hero-content {
+      min-width: 0;
+      padding: 12px 0 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 5px rgba(49, 157, 160, 0.12);
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-family: "Onest", sans-serif;
+      font-size: clamp(42px, 5vw, 65px);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -3.2px;
+    }
+
+    h1 span {
+      color: var(--teal);
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .hero-services {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 22px;
+      max-width: 590px;
+      margin-top: 30px;
+    }
+
+    .service {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .service-icon {
+      display: flex;
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .age-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 11px 16px;
+      border: 1px solid #d6e9e6;
+      border-radius: 5px;
+      background: #edf7f4;
+      color: var(--teal-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .age-note span {
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
+      margin-top: 29px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 25px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .primary-button:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    .primary-button .arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .secondary-button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .secondary-button:hover {
+      border-color: var(--teal);
+      background: white;
+    }
+
+    /* Visual */
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 510px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-shape {
+      position: absolute;
+      width: min(100%, 500px);
+      aspect-ratio: 1;
+      border-radius: 46% 54% 53% 47% / 49% 43% 57% 51%;
+      background: #e5f5f2;
+      transform: rotate(-7deg);
+    }
+
+    .visual-inner {
+      position: relative;
+      display: flex;
+      width: min(83%, 410px);
+      aspect-ratio: 1;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(49, 157, 160, 0.12);
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 22px 65px rgba(43, 107, 105, 0.08);
+    }
+
+    .visual-inner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .visual-star {
+      position: absolute;
+      color: #58b8b8;
+      line-height: 1;
+    }
+
+    .star-one {
+      top: 45px;
+      right: 45px;
+      font-size: 43px;
+    }
+
+    .star-two {
+      bottom: 66px;
+      left: 18px;
+      font-size: 29px;
+    }
+
+    .visual-caption {
+      position: absolute;
+      right: 0;
+      bottom: 37px;
+      padding: 13px 17px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(32, 59, 61, 0.05);
+    }
+
+    /* Bottom information */
+
+    .bottom-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 35px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bottom-note-text {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .bottom-phone {
+      flex: 0 0 auto;
+      color: var(--teal-dark);
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 1000px) {
+      .container {
+        width: min(100% - 48px, var(--container));
+      }
+
+      .header-inner {
+        min-height: 78px;
+      }
+
+      .header-right {
+        gap: 17px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .hero-content {
+        max-width: 760px;
+        padding-bottom: 0;
+      }
+
+      h1 {
+        max-width: 720px;
+        font-size: clamp(48px, 7vw, 66px);
+      }
+
+      .hero-description {
+        max-width: 680px;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+      }
+
+      .visual-shape {
+        width: min(76vw, 420px);
+      }
+
+      .visual-inner {
+        width: min(64vw, 340px);
+      }
+
+      .visual-caption {
+        right: 9%;
+        bottom: 15px;
+      }
+
+      .star-one {
+        right: 16%;
+        top: 15px;
+      }
+
+      .star-two {
+        left: 14%;
+        bottom: 50px;
+      }
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .header-inner {
+        min-height: 70px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .brand-caption {
+        font-size: 9px;
+      }
+
+      .header-right {
+        gap: 0;
+      }
+
+      .header-phone {
+        display: none;
+      }
+
+      .header-button {
+        min-height: 40px;
+        padding: 0 13px;
+        border-radius: 6px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 38px 0 27px;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .eyebrow {
+        gap: 8px;
+        margin-bottom: 19px;
+        font-size: 9px;
+        letter-spacing: 1.1px;
+      }
+
+      h1 {
+        font-size: clamp(38px, 10.2vw, 54px);
+        line-height: 1.09;
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        margin-top: 19px;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .hero-services {
+        gap: 13px 10px;
+        margin-top: 24px;
+      }
+
+      .service {
+        gap: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .service-icon {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+        font-size: 12px;
+      }
+
+      .age-note {
+        margin-top: 23px;
+        padding: 10px 12px;
+        font-size: 11px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+        min-height: 51px;
+        font-size: 13px;
+      }
+
+      .hero-visual {
+        min-height: min(88vw, 350px);
+        margin-top: 8px;
+      }
+
+      .visual-shape {
+        width: min(83vw, 330px);
+      }
+
+      .visual-inner {
+        width: min(70vw, 280px);
+      }
+
+      .star-one {
+        top: 4px;
+        right: 8%;
+        font-size: 31px;
+      }
+
+      .star-two {
+        bottom: 28px;
+        left: 7%;
+        font-size: 23px;
+      }
+
+      .visual-caption {
+        right: 0;
+        bottom: 4px;
+        max-width: 190px;
+        padding: 10px 12px;
+        font-size: 9px;
+      }
+
+      .bottom-note {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 19px;
+      }
+
+      .bottom-note-text {
+        font-size: 11px;
+      }
+
+      .bottom-phone {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .brand-logo {
+        width: 37px;
+        height: 37px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .brand-caption {
+        font-size: 8px;
+      }
+
+      .header-button {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 10px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 10vw, 42px);
+        letter-spacing: -1.7px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .service {
+        font-size: 10px;
+      }
+
+      .hero-visual {
+        min-height: 290px;
+      }
+
+      .visual-caption {
+        max-width: 170px;
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+
+      <a class="brand" href="#" aria-label="Большая медведица — главная">
+        <img
+          class="brand-logo"
+          src="logo.jpg"
+          alt="Логотип Большая медведица"
+        >
+        <div>
+          <div class="brand-name">Большая медведица</div>
+          <div class="brand-caption">Центр раннего развития и коррекции</div>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <a class="header-phone" href="tel:+79159378790">
+          +7 (915) 937-87-90
+        </a>
+        <a class="header-button" href="tel:+79159378790">
+          Связаться с нами
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-grid">
+
+          <div class="hero-content">
+
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Нижний Новгород · Центр помощи
+            </div>
+
+            <h1>
+              Развитие с заботой.<br>
+              <span>Поддержка</span> с пониманием.
+            </h1>
+
+            <p class="hero-description">
+              Центр раннего развития и коррекции «Большая медведица».
+              Помогаем детям с особенностями развития осваивать новые
+              навыки, а родителям — проходить этот путь вместе с нами.
+            </p>
+
+            <div class="hero-services">
+
+              <div class="service">
+                <span class="service-icon">✳</span>
+                <span>Обучение социально-бытовым навыкам</span>
+              </div>
+
+              <div class="service">
+                <span class="service-icon">♡</span>
+                <span>Развитие навыков коммуникации</span>
+              </div>
+
+              <div class="service">
+                <span class="service-icon">✦</span>
+                <span>Подготовка к детскому саду</span>
+              </div>
+
+              <div class="service">
+                <span class="service-icon">✎</span>
+                <span>Подготовка к школе</span>
+              </div>
+
+            </div>
+
+            <div class="age-note">
+              <span>♥</span>
+              Работаем с детьми и молодыми людьми от 3 месяцев до 30 лет
+            </div>
+
+            <div class="hero-actions">
+              <a class="primary-button" href="tel:+79159378790">
+                Позвонить нам
+                <span class="arrow">↗</span>
+              </a>
+
+              <a
+                class="secondary-button"
+                href="https://vk.ru/bolshaya_med"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Сообщество ВКонтакте
+              </a>
+            </div>
+
+          </div>
+
+          <div class="hero-visual" aria-label="Логотип центра Большая медведица">
+
+            <div class="visual-shape"></div>
+
+            <div class="visual-inner">
+              <img
+                src="logo.jpg"
+                alt="Медведь — логотип центра Большая медведица"
+              >
+            </div>
+
+            <span class="visual-star star-one">✦</span>
+            <span class="visual-star star-two">✧</span>
+
+            <div class="visual-caption">
+              Каждый ребёнок заслуживает поддержки
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="bottom-note">
+          <div class="bottom-note-text">
+            Помогаем детям с различными особенностями развития.
+            Поддерживаем родителей и работаем над навыками,
+            которые важны в повседневной жизни.
+          </div>
+
+          <a class="bottom-phone" href="tel:+79159378790">
+            +7 (915) 937-87-90
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
